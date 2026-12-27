@@ -2,6 +2,8 @@
 
 # Radar — دفتر صفقات البورصة المصرية
 
+[![Tests](https://github.com/ahmedmostafa147/Radar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ahmedmostafa147/Radar/actions/workflows/tests.yml)
+
 تطبيق مجاني بالكامل لتسجيل صفقات البورصة المصرية وفرض انضباط إدارة المخاطر.
 قبل كل صفقة بيوريك أقصى كمية أسهم مسموحة حسب قاعدة المخاطرة بتاعتك، وبعد كل
 صفقة بيسجّل النتيجة ويعرض تحليل الأداء.
