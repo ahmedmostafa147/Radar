@@ -1,101 +1,84 @@
 ![Radar](docs/banner.jpg)
 
-# Radar — دفتر صفقات البورصة المصرية
+# Radar: a trade journal for the Egyptian Exchange
 
 [![Tests](https://github.com/ahmedmostafa147/Radar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ahmedmostafa147/Radar/actions/workflows/tests.yml)
 
-تطبيق مجاني بالكامل لتسجيل صفقات البورصة المصرية وفرض انضباط إدارة المخاطر.
-قبل كل صفقة بيوريك أقصى كمية أسهم مسموحة حسب قاعدة المخاطرة بتاعتك، وبعد كل
-صفقة بيسجّل النتيجة ويعرض تحليل الأداء.
+Radar helps retail traders on the Egyptian Exchange (EGX) keep risk under control. Before a trade it works out the largest position your risk rule allows. After it, it records the result and shows how you are really doing.
 
-A free, offline-**first** trade journal for retail traders on the Egyptian
-Exchange. Arabic RTL UI, Android.
+**[Open the web app](https://radar-one-phi.vercel.app)** · [Run it](#run-it) · [Architecture](#architecture) · [بالعربي](#العربية)
 
-The journal works end to end with no account: trades, the calculator and every
-analytic are local and need no network. Four things reach outside the device,
-all of them optional and all of them off until the user turns them on — sign-in
-and cloud backup (Firebase Auth + Firestore), EGX closing prices, and reading a
-recommendation out of an image (Gemini, with the user's own API key).
+It is free, with an Arabic right-to-left interface. There is an Android app built with Flutter and a website built with Next.js, and both read and write the same journal.
 
-> Earlier revisions of this file described the app as "100% offline, no
-> backend, no accounts, no network calls". That stopped being true once sync,
-> auth and market prices landed; the paragraph above is the current shape.
+Radar is a journaling and risk tool. It gives no investment advice, places no orders and does not connect to any broker.
 
-## المستودع فيه حاجتين
+## What it does
 
-| | |
+| Screen | What it is for |
 |---|---|
-| `lib/`, `android/`, `test/` | تطبيق Flutter |
-| `site/` | الموقع العام — صفحة هبوط والصفحات القانونية (Next.js). تفاصيله في [`site/README.md`](site/README.md) |
+| **My trades** (صفقاتي) | Today's decisions, real trades, planned trades, performance, analytics, a watchlist and CSV export |
+| **Market** (السوق) | Who bought and who sold in the session: Egyptian, Arab and foreign investors |
+| **Stocks** (الأسهم) | Listed stocks with indicative prices |
+| **Trade calculator** (حاسبة الصفقة) | Suggested quantity from entry, stop and your risk limit, updated as you type |
+| **Goal** (الهدف) | How long a target could take, from your own results or from saving |
+| **Settings** (الإعدادات) | Capital, maximum risk per trade and appearance |
 
-الموقع مش رفاهية تسويقية: هو اللي بينشر سياسة الخصوصية وصفحة حذف الحساب،
-ودول **شرطان إجباريان** لنشر التطبيق على Google Play — شوف `RELEASE.md`.
+**The discipline part.** Any position whose risk goes over your limit is flagged red: in the calculator, in the form while you type, and on the trade itself.
 
----
+Each trade has a status (planned, open, closed or cancelled), tags, a pre-save checklist, a dated timeline, screenshots, and a 0–100 score for how well it was prepared.
 
-## التشغيل / Running
+Analytics cover expectancy, profit factor, median R, win and loss streaks, best and worst weekday and month, average holding period, and results per tag.
+
+You can also fill in a trade from a screenshot of a recommendation. That uses Gemini with your own API key, which stays on your device.
+
+**Account and data.** You sign in with email or Google. The journal is stored in your account on Cloud Firestore, so the app and the website show the same trades. Your Gemini key and trade screenshots stay on the phone.
+
+## Run it
 
 ```bash
 flutter pub get
-flutter run              # على جهاز أو محاكي Android
-```
-
-Build a release APK:
-
-```bash
-flutter build apk --release
-```
-
-Run the test suite and the analyzer:
-
-```bash
+flutter run                    # on an Android device or emulator
+flutter build apk --release    # release build
 flutter test
 flutter analyze
 ```
 
-**Requires** Flutter 3.50.3 / Dart 3.14.3 or newer. Target platform is Android
-only in v1 — the code is platform-agnostic, so adding iOS is
-`flutter create --platforms=ios .` with no source changes.
+It needs Flutter 3.50.3 / Dart 3.14.3 or newer. The app targets Android only. It is not on Google Play.
 
----
+The website is in `site/`:
 
-## What it does
+```bash
+cd site
+npm install
+npm run dev                    # http://localhost:3000
+```
 
-| الشاشة | الوظيفة |
+## What is in the repository
+
+| Path | What it holds |
 |---|---|
-| **لوحة التحكم** | إحصائيات الأداء + منحنى رأس المال |
-| **سجل الصفقات** | كل الصفقات، الأحدث أولاً؛ إضافة وتعديل وحذف |
-| **حاسبة الصفقة** | أداة ما قبل الصفقة: بتحسب الكمية المقترحة لحظيًا |
-| **الإعدادات** | رأس المال، نسبة المخاطرة القصوى، المظهر، السلوك |
-
-The discipline mechanism: any position whose risk exceeds the configured limit
-is flagged red — in the calculator, in the add/edit form while typing, and on
-the trade row itself.
-
-Each trade also carries a **status** (مخططة / مفتوحة / مغلقة / ملغاة), tags, a
-favourite flag, a pre-save checklist, a dated event timeline, screenshots, and a
-0–100 **risk score** measuring how well it was prepared. Tapping a row opens a
-read-only detail page; editing is behind the pencil there.
-
-The **الإحصائيات** screen (insights icon on the dashboard) adds expectancy,
-profit factor, median R, win/loss streaks, best and worst weekday and month,
-average holding period, and per-tag performance.
+| `lib/`, `android/`, `test/` | The Flutter app |
+| `site/` | The website: landing page, dashboard, legal pages and price API (Next.js). Details in [`site/README.md`](site/README.md), in Arabic |
+| `worker/` | Python jobs that fetch investor flows and send web alerts. Details in [`worker/README.md`](worker/README.md), in Arabic |
+| `design/`, `tool/` | The shared colour source, and the generators for the theme and the calculation bundle |
+| `firestore.rules` | Security rules: only the owner can read or change their trades |
 
 ---
 
 ## Package pins
 
-| Package | Version | Why this version |
+| Package | Version | Why |
 |---|---|---|
 | `flutter_bloc` | `^9.1.1` | Cubits. No codegen. |
-| `cloud_firestore` | sdk-pinned | The only store for user data. |
-| `shared_preferences` | `^2.5.5` | Device preferences only — theme, onboarding, the Gemini key. |
+| `cloud_firestore` | `^6.7.1` | The only store for the journal. |
+| `firebase_auth`, `google_sign_in` | `^6.5.6`, `^7.2.0` | Sign-in with email or Google. |
+| `shared_preferences` | `^2.5.5` | Device preferences only: theme, onboarding, the Gemini key. |
 | `fl_chart` | `^1.2.0` | Equity curve only. |
 | `intl` | `0.20.3` | **Pinned exactly.** It has to match `flutter_localizations` from the SDK: Flutter 3.50 needs 0.20.3 or newer, Flutter 3.44 only accepts 0.20.2. |
 | `uuid` | `^4.5.1` | Trade ids. |
 | `image_picker` | `^1.2.3` | Screenshot attachments, gallery only. |
-| `path_provider` | `^2.1.6` | App documents directory for stored images. |
-| `flutter_localizations` | sdk | Mandatory — see "Arabic and RTL" below. |
+| `path_provider` | `^2.1.6` | App documents directory for images and CSV files. |
+| `flutter_localizations` | sdk | Mandatory, see "Arabic and RTL" below. |
 
 No codegen, no `build_runner`. `SyncCodec` maps records to and from Firestore by
 hand, and the website uses the same shape.
@@ -114,15 +97,17 @@ lib/
     preferences/   ← SharedPreferences, for device-only values
     formatters.dart
     theme.dart
-  settings/  calculator/  trades/  dashboard/  shell/
+  trades/  watchlist/  today/  dashboard/  calculator/  settings/  shell/
+  features/        ← auth, market, ai_parser, onboarding, sync
     <feature>/data/   ← one repository per collection, on Firestore
     <feature>/cubit/  ← one cubit over it
 ```
 
 **`lib/core/calc/` imports no Flutter, no storage, and no intl.** That is a hard
 constraint, and it is what makes every formula in the spec a plain unit test
-with no widget binding and no async. It is also what let the whole layer be
-compiled to JavaScript and shared with the website — see `tool/gen-calc-js.mjs`.
+with no widget binding and no async. It is also what lets the layer be
+compiled to JavaScript, so the website runs the same Dart code for position
+sizing instead of a second copy — see `tool/gen-calc-js.mjs`.
 The calculation functions take `capital` and `maxRiskPercent` as explicit
 parameters rather than reading them from storage, which is why editing capital
 in Settings recomputes every screen with no extra wiring.
@@ -199,7 +184,7 @@ accept Arabic-Indic digits, which `double.parse` would reject.
 Both were agreed before implementation:
 
 1. **Breakeven is a fourth result state, «تعادل».** The spec's literal
-   `result = pnl > 0 ? ربح : خسارة` classifies a scratch trade (exit exactly at
+   `result = pnl > 0 ? win : loss` classifies a scratch trade (exit exactly at
    entry) as a loss, which drags down the win rate and pollutes the
    average-loss figure with a zero. Breakeven trades count as closed and stay in
    the win-rate denominator, but are excluded from both averages. The §9
@@ -220,9 +205,22 @@ because `List.sort` is not stable and date-only values collide constantly;
 
 ## Out of scope
 
-No broker import, real-time quotes (prices are the daily close, and the UI says
-«آخر إغلاق» rather than «السعر الحالي» for exactly that reason), short selling,
-multiple portfolios, or multi-currency. CSV export is the natural next addition.
+No broker import, short selling, multiple portfolios or multi-currency. Prices are indicative: open positions are measured against the last close, and the UI says «آخر إغلاق» (last close) rather than «السعر الحالي» (current price) for that reason.
 
-Cloud sync and auth were on this list in v1 and have since shipped — both
-optional, both off by default.
+---
+
+<div dir="rtl">
+
+## العربية
+
+رادار دفتر صفقات مجاني للبورصة المصرية. قبل الصفقة بيحسبلك أقصى كمية أسهم مسموحة حسب قاعدة المخاطرة بتاعتك، وبعدها بيسجّل النتيجة ويوريك أداءك الحقيقي.
+
+- **تطبيق أندرويد وموقع** بنفس الدفتر. [افتح الموقع](https://radar-one-phi.vercel.app).
+- **الدخول** بالإيميل أو بحساب جوجل، وصفقاتك محفوظة في حسابك.
+- **تنبيه أحمر** لأي صفقة مخاطرتها أعلى من الحد اللي إنت حاطّه.
+- **تحليل الأداء**، وقائمة مراقبة، وتخطيط للصفقات، وهدف، وتصدير CSV.
+- **قراءة توصية من صورة** بـ Gemini، بمفتاحك إنت، والمفتاح بيفضل على جهازك.
+
+رادار أداة تسجيل وحساب مخاطرة. مش بيقدّم نصايح استثمارية، ومش بينفّذ بيع أو شراء، ومش متصل بأي وسيط.
+
+</div>
