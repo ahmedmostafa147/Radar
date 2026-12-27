@@ -18,9 +18,9 @@ dependencies:
 
   # Number/date formatting. NOTE: all formatters are constructed against locale 'en'
   # on purpose — see lib/core/formatters.dart.
-  # Pinned to 0.20.2 (not the latest 0.20.3) because flutter_localizations from the
-  # SDK pins it there; anything higher fails version solving.
-  intl: 0.20.2
+  # Must match what flutter_localizations asks for. Flutter 3.50 needs 0.20.3 or
+  # newer, and Flutter 3.44 is stuck on 0.20.2, so this line moves with the SDK.
+  intl: 0.20.3
 
   uuid: ^4.5.1
 

@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # intl is pinned to 0.20.2 in pubspec.yaml, which only resolves on Flutter
-  # 3.44.x. Raise both together.
-  FLUTTER_VERSION: 3.44.9
+  # Keep in step with the intl pin in pubspec.yaml: intl has to match the
+  # flutter_localizations that ships with this SDK.
+  FLUTTER_VERSION: 3.50.3
 
 jobs:
   analyze:
@@ -28,7 +28,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - run: flutter analyze --no-pub
+      # Errors and warnings fail the job. Infos do not: Flutter 3.50 reports
+      # every material.dart import as deprecated in favour of material_ui.
+      - run: flutter analyze --no-pub --no-fatal-infos
 
   test:
     runs-on: ubuntu-latest
