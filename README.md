@@ -53,7 +53,7 @@ flutter test
 flutter analyze
 ```
 
-**Requires** Flutter 3.44.6 / Dart 3.12.2 or newer. Target platform is Android
+**Requires** Flutter 3.50.3 / Dart 3.14.3 or newer. Target platform is Android
 only in v1 — the code is platform-agnostic, so adding iOS is
 `flutter create --platforms=ios .` with no source changes.
 
@@ -91,7 +91,7 @@ average holding period, and per-tag performance.
 | `cloud_firestore` | sdk-pinned | The only store for user data. |
 | `shared_preferences` | `^2.5.5` | Device preferences only — theme, onboarding, the Gemini key. |
 | `fl_chart` | `^1.2.0` | Equity curve only. |
-| `intl` | `0.20.2` | **Pinned exactly.** `flutter_localizations` from the SDK pins intl to 0.20.2; anything higher (including the latest, 0.20.3) fails version solving. |
+| `intl` | `0.20.3` | **Pinned exactly.** It has to match `flutter_localizations` from the SDK: Flutter 3.50 needs 0.20.3 or newer, Flutter 3.44 only accepts 0.20.2. |
 | `uuid` | `^4.5.1` | Trade ids. |
 | `image_picker` | `^1.2.3` | Screenshot attachments, gallery only. |
 | `path_provider` | `^2.1.6` | App documents directory for stored images. |

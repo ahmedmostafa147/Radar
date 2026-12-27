@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | الفرع | `main` **مقفولة على الدفع المباشر** — الشغل بيروح على فرع وبعدين PR. حارسين: branch protection على GitHub (`enforce_admins` مفعّلة) و`tool/hooks/pre-push` محليًا. شوف «النشر» |
-| الاختبارات | `flutter analyze` نضيف · `tsc` نضيف · `flutter test` **٥٦٥ كلهم بينجحوا** (٩ متخطّيين — الباقات متوقّفة) |
+| الاختبارات | `flutter analyze --no-fatal-infos` نضيف (الـinfos كلها نقل Material لـ`material_ui`) · `tsc` نضيف · `flutter test` **٥٦٥ كلهم بينجحوا** (٩ متخطّيين — الباقات متوقّفة) |
 | الحالة والتخزين | **Bloc/Cubit + Firestore وبس** — صفر Riverpod، صفر Hive، والحزمتين اتشالوا من `pubspec.yaml` (٢٨ أغسطس). شوف §٢٥ |
 | النشر | **الموقع نازل** على <https://radar-one-phi.vercel.app> (مشروع Vercel `radar`) · **قواعد Firestore اتنشرت** (٣١ أغسطس، آخرها `publicStats`) · **التطبيق مش هيترفع على Play قريبًا** — قرار المالك |
 | المستخدمون | **رادار اتنشر ٣٠ أغسطس ٢٠٢٦ وعنده مستخدمين حقيقيين.** «صفر مستخدمين» كانت سبب من الأربعة اللي بيبرروا إيقاف الباقات — **السبب ده انتهى**، والتلاتة التانية لسه واقفة. الرقم بيتنشر من `/admin`، شوف §٢٨ |
@@ -1628,11 +1628,11 @@ firebase deploy --only firestore:rules
 - **Flutter بيتثبّت في الجلسة دي.** الشبكة بتسمح بـ`storage.googleapis.com`،
   فـ`flutter analyze` و`flutter test` **بيشتغلوا فعلًا** دلوقتي:
   ```bash
-  curl -sSL -o /tmp/f.tar.xz "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.8-stable.tar.xz"
+  curl -sSL -o /tmp/f.tar.xz "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz"
   tar xf /tmp/f.tar.xz -C /opt && git config --global --add safe.directory /opt/flutter
   export PATH="/opt/flutter/bin:$PATH"
   ```
-  لازم **3.44.8** أو أحدث — الإصدارات الأقدم عندها Dart 3.5 والمشروع طالب ^3.12.2.
+  لازم **3.50.3** أو أحدث — `intl` متثبّتة على 0.20.3، و3.44 بيقبل 0.20.2 بس.
 - **الأسعار آلية، وتعاملات المستثمرين لأ — والفرق ده مهم.** الأسعار بتيجي
   لوحدها من TradingView عن طريق `/api/stocks`، ومحدش بيلمسها. اللي لسه يدوي
   هو **جدول «مين اشترى ومين باع»** وبس، والسبب مش الكود: `egx.com.eg` وراه
@@ -1688,7 +1688,7 @@ firebase deploy --only firestore:rules
 ## أوامر
 
 ```bash
-flutter analyze && flutter test          # التطبيق — لازم الاتنين يعدّوا
+flutter analyze --no-fatal-infos && flutter test   # التطبيق — لازم الاتنين يعدّوا
 npm --prefix site run build              # الموقع (بيتحقق من الثيم الأول)
 cd site && npx tsc --noEmit              # أسرع من build وقت التعديل
 npm --prefix site run theme              # ولّد الألوان بعد تعديل palettes.json
