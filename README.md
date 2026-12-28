@@ -8,6 +8,10 @@ Radar helps retail traders on the Egyptian Exchange (EGX) keep risk under contro
 
 **[Open the web app](https://radar-one-phi.vercel.app)** · [Run it](#run-it) · [Architecture](#architecture) · [بالعربي](#العربية)
 
+![The trade calculator on the website: set the capital and risk limit, then a far stop turns the verdict red and a closer stop turns it green](docs/demo.gif)
+
+<sub>The calculator on the live site, with sample numbers. It works without an account.</sub>
+
 It is free, with an Arabic right-to-left interface. There is an Android app built with Flutter and a website built with Next.js, and both read and write the same journal.
 
 Radar is a journaling and risk tool. It gives no investment advice, places no orders and does not connect to any broker.
